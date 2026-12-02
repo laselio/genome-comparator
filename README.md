@@ -1,1 +1,1 @@
-# genome-comparator
+# K-mer Genome Comparator
