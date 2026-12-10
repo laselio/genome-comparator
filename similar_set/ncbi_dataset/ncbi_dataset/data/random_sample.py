@@ -1,9 +1,9 @@
-#!/usr/bin/env python3
-
 import json
 import random
 import shutil
 from pathlib import Path
+
+# authors: Leo Lou Siggelkow with AI Assitent Copilot 365
 
 # Paths
 report_file = "assembly_data_report.jsonl"

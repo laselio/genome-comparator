@@ -2,6 +2,7 @@ from Bio import Phylo
 from Bio.Phylo.Newick import Tree, Clade
 import json
 
+# authors: Leo Lou Siggelkow with AI Assitents Copilot 365 and Open Code / Big Pickle
 
 def lineage_to_tree(taxonkit_file, output_file="taxonomy_tree.nwk"):
     root = Clade(name="root")
@@ -40,11 +41,16 @@ def lineage_to_tree(taxonkit_file, output_file="taxonomy_tree.nwk"):
 
                 if is_leaf:
                     info = taxid_lookup.get(taxid)
-                    # Use accession as a Newick-safe leaf label.
-                    name = info[0] if info else taxon
+                    # Use accession and species as a Newick-safe leaf label.
+                    if info:
+                        name = info[0] + ", " + info[1].replace("[", "").replace("]", "")
+                    else:
+
+                        name = taxon
                 else:
                     name = taxon
 
+                # Add taxa to tree
                 child = next((c for c in current.clades if c.name == name), None)
                 if child is None:
                     child = Clade(name=name)
@@ -52,7 +58,10 @@ def lineage_to_tree(taxonkit_file, output_file="taxonomy_tree.nwk"):
 
                 current = child
 
+    # turn root into Phylo Tree
     tree = Tree(root=root)
+
+    # write to file
     Phylo.write(tree, output_file, "newick")
     return tree
 
