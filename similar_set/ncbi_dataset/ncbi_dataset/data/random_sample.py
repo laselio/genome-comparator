@@ -5,10 +5,11 @@ from pathlib import Path
 
 # authors: Leo Lou Siggelkow with AI Assitent Copilot 365
 
-# Paths
-report_file = "assembly_data_report.jsonl"
-genome_dir = Path("ncbi_dataset/data")
-output_dir = Path("selected_100_genomes")
+# Paths (relative to this script so it works regardless of CWD)
+BASE = Path(__file__).resolve().parent
+report_file = BASE / "assembly_data_report.jsonl"
+genome_dir = BASE  # FASTAs live in <data>/<accession>/*_genomic.fna
+output_dir = BASE / "selected_100_genomes"
 
 # Initialise
 N = 100
@@ -33,11 +34,21 @@ with open(output_dir / "selected_accessions.txt", "w") as f:
     f.write("\n".join(selected))
 
 # Copy matching FASTA files
+missing = []
 for acc in selected:
     matches = list(genome_dir.rglob(f"*{acc}*_genomic.fna"))
+    if not matches:
+        missing.append(acc)
+        continue
 
     for fasta in matches:
         shutil.copy2(fasta, output_dir / fasta.name)
+
+if missing:
+    print(
+        f"Warning: no FASTA found for {len(missing)} accessions "
+        f"(first few: {missing[:5]})"
+    )
 
 print(f"Selected {len(selected)} genomes.")
 
