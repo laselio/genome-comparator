@@ -1,10 +1,36 @@
+import java.util.ArrayList;
 
 /**
- *creates the canonical smaller k-mer lexicographical from string and revesed compliment as long
+ *splits string in k long pieces, gets canonical k-mer for every piece. returs list of k-mers.
+ * @param Sequence
+ * @param k
+ * @return
+ */
+public ArrayList<Long> findFirstCanonicalK_mers(String Sequence, Integer k) {
+
+
+    String reversedCompliment   = reversedCompliment(Sequence);
+
+    long seqLong = encodeKmer(Sequence);
+    long revComplLong = encodeKmer(reversedCompliment);
+
+   // return Long.compareUnsigned(seqLong, revComplLong) <= 0 ? seqLong: revComplLong;
+
+    ArrayList<Long> kMers = new ArrayList<>();
+    //TODO make it for whole Sequence, not just one part.
+    //TODO k default 21
+
+    return kMers;
+
+}
+
+
+/**
+ * Gets reversed compliment of DNA String
  * @param SeqPiece
  * @return
  */
-public long findCanonicalK_mers(String SeqPiece) {
+public String reversedCompliment(String SeqPiece){
     StringBuilder compliment = new StringBuilder();
 
     for (int i = 0, n = SeqPiece.length(); i < n; i++) {
@@ -25,20 +51,16 @@ public long findCanonicalK_mers(String SeqPiece) {
         }
     }
     String reversedCompliment = compliment.reverse().toString();
-
-
-
-
-
-
-    long seqLong = encodeKmer(SeqPiece);
-    long revComplLong = encodeKmer(reversedCompliment);
-
-    return Long.compareUnsigned(seqLong, revComplLong) <= 0
-            ? seqLong
-            : revComplLong;
+    return reversedCompliment;
 }
 
+/**
+ * gets new base and old encoder and creates new encoder with adding the new base and removing the last base.
+ * @param oldEncodedKMer
+ * @param newBase
+ * @param k
+ * @return
+ */
 public long changeEncodeKmer (long oldEncodedKMer, char newBase, int k) {
 
     int base ;
@@ -64,7 +86,7 @@ public long changeEncodeKmer (long oldEncodedKMer, char newBase, int k) {
 }
 
 /**
- * creates long from String
+ * creates long from sequence String
  * @param sequence
  * @return
  */
@@ -87,16 +109,12 @@ public long encodeKmer(String sequence) {
 
         encodedKmer = (encodedKmer << 2) | base;
     }
-
     return encodedKmer;
 }
 
 
 
 void main() {
-    long rrr = findCanonicalK_mers("AATAGC");
-    System.out.println(rrr);
-    long fff = changeEncodeKmer(rrr, 'T', 6);
-    System.out.println(fff);
+    findFirstCanonicalK_mers("AATAGC", 3);
 
 }
