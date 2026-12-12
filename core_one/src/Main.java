@@ -9,36 +9,97 @@ public long findCanonicalK_mers(String SeqPiece) {
 
     for (int i = 0, n = SeqPiece.length(); i < n; i++) {
         if (SeqPiece.charAt(i) == 'A') {
-            compliment = compliment.append("T");
+            compliment.append("T");
         }
         else if (SeqPiece.charAt(i) == 'T') {
-            compliment = compliment.append("A");
+            compliment.append("A");
         }
         else if (SeqPiece.charAt(i) == 'C') {
-            compliment = compliment.append("G");
+            compliment.append("G");
         }
         else if (SeqPiece.charAt(i) == 'G') {
-            compliment = compliment.append("C");
+            compliment.append("C");
+        }
+        else {
+            throw new IllegalArgumentException("Invalid DNA base");
         }
     }
     String reversedCompliment = compliment.reverse().toString();
 
 
 
+
+
+
+    long seqLong = encodeKmer(SeqPiece);
+    long revComplLong = encodeKmer(reversedCompliment);
+
+    return Long.compareUnsigned(seqLong, revComplLong) <= 0
+            ? seqLong
+            : revComplLong;
+}
+
+public long changeEncodeKmer (long oldEncodedKMer, char newBase, int k) {
+
+    int base ;
+    if (newBase == 'A' ){
+        base = 0;}
+    else if (newBase == 'C') {
+        base = 1;
+    } else if (newBase == 'G') {
+        base = 2;
+    } else if (newBase == 'T') {
+        base = 3;
+    } else {
+        throw new IllegalArgumentException("Invalid DNA base");
+
+    }
+
+    long mask = (k == 32)
+            ? -1L
+            : (1L << (2 * k)) - 1;
+    long encodedKmer = (oldEncodedKMer << 2) & mask;
+
+    encodedKmer = encodedKmer | base;
+
+
+    return encodedKmer;
+}
+
+/**
+ * creates long from String
+ * @param sequence
+ * @return
+ */
+public long encodeKmer(String sequence) {
+
     long encodedKmer = 0;
+
+    for (int i = 0; i < sequence.length(); i++) {
+
+        int base;
+
+        switch (sequence.charAt(i)) {
+            case 'A': base = 0; break;
+            case 'C': base = 1; break;
+            case 'G': base = 2; break;
+            case 'T': base = 3; break;
+            default:
+                throw new IllegalArgumentException("Invalid DNA base");
+        }
+
+        encodedKmer = (encodedKmer << 2) | base;
+    }
+
     return encodedKmer;
 }
 
 
 
 void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+    long rrr = findCanonicalK_mers("AATAGC");
+    System.out.println(rrr);
+    long fff = changeEncodeKmer(rrr, 'T', 6);
+    System.out.println(fff);
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
-    }
 }
