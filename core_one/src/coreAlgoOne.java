@@ -52,7 +52,6 @@ public long changeEncodeKmer (long oldEncodedKMer, char newBase, int k) {
         base = 3;
     } else {
         throw new IllegalArgumentException("Invalid DNA base");
-
     }
 
     long mask = (k == 32)
@@ -61,8 +60,6 @@ public long changeEncodeKmer (long oldEncodedKMer, char newBase, int k) {
     long encodedKmer = (oldEncodedKMer << 2) & mask;
 
     encodedKmer = encodedKmer | base;
-
-
     return encodedKmer;
 }
 
