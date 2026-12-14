@@ -1,6 +1,6 @@
 package distances;
 
-import io.FastaRecord;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -24,34 +24,28 @@ public class DistanceMatrixTests {
     DistanceMeasure distanceMeasureAlwaysOne;
 
     @Mock
-    List<FastaRecord> fakeRecords;
+    List<String> fakeRecords;
 
-    List<FastaRecord> listOfFakeRecords = new ArrayList<>();
-    @Mock
-    FastaRecord fakeRecord1;
-    @Mock
-    FastaRecord fakeRecord2;
-    @Mock
-    FastaRecord fakeRecord3;
+    static List<String> fakeSamples = new ArrayList<>();
 
     @Mock
     DistanceMeasure fakeDistanceMeasure;
 
-    public void init_fakeDistanceMeasureAndListOfFakeRecords(){
-        when(fakeRecord1.getIdentifier()).thenReturn("A");
-        listOfFakeRecords.add(fakeRecord1);
-        when(fakeRecord2.getIdentifier()).thenReturn("B");
-        listOfFakeRecords.add(fakeRecord2);
-        when(fakeRecord3.getIdentifier()).thenReturn("C");
-        listOfFakeRecords.add(fakeRecord3);
+    @BeforeAll
+    static void init(){
+        fakeSamples.add("A");
+        fakeSamples.add("B");
+        fakeSamples.add("C");
+    }
 
+    public void init_fakeDistanceMeasureAndListOfFakeRecords(){
         //Return 0 for the same values, 1 for A and C, 2 for A and C, 3 for B and C
-        willReturn(1.0).given(fakeDistanceMeasure).getDistance(fakeRecord1, fakeRecord2);
-        willReturn(1.0).given(fakeDistanceMeasure).getDistance(fakeRecord2, fakeRecord1);
-        willReturn(2.0).given(fakeDistanceMeasure).getDistance(fakeRecord1, fakeRecord3);
-        willReturn(2.0).given(fakeDistanceMeasure).getDistance(fakeRecord3, fakeRecord1);
-        willReturn(3.0).given(fakeDistanceMeasure).getDistance(fakeRecord2, fakeRecord3);
-        willReturn(3.0).given(fakeDistanceMeasure).getDistance(fakeRecord3, fakeRecord2);
+        willReturn(1.0).given(fakeDistanceMeasure).getDistance("A", "B");
+        willReturn(1.0).given(fakeDistanceMeasure).getDistance("B", "A");
+        willReturn(2.0).given(fakeDistanceMeasure).getDistance("A", "C");
+        willReturn(2.0).given(fakeDistanceMeasure).getDistance("C", "A");
+        willReturn(3.0).given(fakeDistanceMeasure).getDistance("B", "C");
+        willReturn(3.0).given(fakeDistanceMeasure).getDistance("C", "B");
     }
 
 
@@ -95,8 +89,8 @@ public class DistanceMatrixTests {
     @Test
     public void getIdentifiersReturnsOriginalIdentifiers(){
         init_fakeDistanceMeasureAndListOfFakeRecords();
-        DistanceMatrix matrix = new DistanceMatrix(listOfFakeRecords, fakeDistanceMeasure);
-        List<String> expected = listOfFakeRecords.stream().map(FastaRecord::getIdentifier).toList();
+        DistanceMatrix matrix = new DistanceMatrix(fakeSamples, fakeDistanceMeasure);
+        List<String> expected = fakeSamples;
         List<String> actual = matrix.getIdentifiers();
         assertTrue(actual.size() == expected.size()
                 && actual.containsAll(expected)
@@ -106,7 +100,7 @@ public class DistanceMatrixTests {
     @Test
     public void getIdentifiersOrderIsConsistentWithGetIdentifier(){
         init_fakeDistanceMeasureAndListOfFakeRecords();
-        DistanceMatrix matrix = new DistanceMatrix(listOfFakeRecords, fakeDistanceMeasure);
+        DistanceMatrix matrix = new DistanceMatrix(fakeSamples, fakeDistanceMeasure);
         List<String> identifiers = matrix.getIdentifiers();
         for(int i = 0; i < identifiers.size(); i++){
             assertEquals(identifiers.get(i), matrix.getIdentifier(i));
@@ -116,15 +110,13 @@ public class DistanceMatrixTests {
     @Test
     public void distanceValuesAreAtCorrectPlaces(){
         init_fakeDistanceMeasureAndListOfFakeRecords();
-        DistanceMatrix matrix = new DistanceMatrix(listOfFakeRecords, fakeDistanceMeasure);
-        for(var firstRecord : listOfFakeRecords){
-            for(var secondRecord : listOfFakeRecords){
-                String firstId = firstRecord.getIdentifier();
-                String secondId = secondRecord.getIdentifier();
+        DistanceMatrix matrix = new DistanceMatrix(fakeSamples, fakeDistanceMeasure);
+        for(var firstId : fakeSamples){
+            for(var secondId : fakeSamples){
                 if(firstId.equals(secondId)){
                    continue;
                 }
-                assertEquals(matrix.get(firstId, secondId), fakeDistanceMeasure.getDistance(firstRecord, secondRecord));
+                assertEquals(matrix.get(firstId, secondId), fakeDistanceMeasure.getDistance(firstId, secondId));
             }
         }
     }
@@ -132,7 +124,7 @@ public class DistanceMatrixTests {
     @Test
     public void accessingByIdYieldsSameResultAsAccessingByIndex(){
         init_fakeDistanceMeasureAndListOfFakeRecords();
-        DistanceMatrix matrix = new DistanceMatrix(listOfFakeRecords, fakeDistanceMeasure);
+        DistanceMatrix matrix = new DistanceMatrix(fakeSamples, fakeDistanceMeasure);
         for(int i = 0; i<matrix.size(); i++){
             String firstId = matrix.getIdentifier(i);
             for(int j = 0; j < matrix.size() ; j++){
@@ -148,7 +140,7 @@ public class DistanceMatrixTests {
     @Test
     public void matrixIsSymmetrical(){
         init_fakeDistanceMeasureAndListOfFakeRecords();
-        DistanceMatrix matrix = new DistanceMatrix(listOfFakeRecords, fakeDistanceMeasure);
+        DistanceMatrix matrix = new DistanceMatrix(fakeSamples, fakeDistanceMeasure);
         for(int i = 0; i < matrix.size(); i++){
             for(int j = 0; j < matrix.size(); j++){
                 if(i==j){

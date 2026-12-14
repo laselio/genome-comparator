@@ -1,7 +1,5 @@
 package distances;
 
-import io.FastaRecord;
-
 public interface DistanceMeasure {
-    double getDistance(FastaRecord a, FastaRecord b);
+    double getDistance(String a, String b);
 }

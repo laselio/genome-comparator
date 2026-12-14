@@ -1,16 +1,12 @@
 package distances;
 
-import io.FastaRecord;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class DistanceMatrix{
 
-    public DistanceMatrix(List<FastaRecord> samples, DistanceMeasure distanceMeasure){
-        this.identifiers = samples.stream()
-                .map(FastaRecord::getIdentifier)
-                .toList();
+    public DistanceMatrix(List<String> samples, DistanceMeasure distanceMeasure){
+        this.identifiers = samples;
         this.matrix = new double[samples.size()][samples.size()];
         for (int i = 0; i < matrix.length; i++){
             for (int j = 0; j < matrix.length; j++){
@@ -48,7 +44,12 @@ public class DistanceMatrix{
         return new ArrayList<>(identifiers);
     }
 
+    // This will return the Matrix in Phylip format
     public String toString(){
+        return "";
+    }
+
+    public String lowerTriangle(){
         return "";
     }
 
