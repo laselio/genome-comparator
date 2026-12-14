@@ -151,6 +151,19 @@ public class DistanceMatrixTests {
         }
     }
 
+    @Test
+    public void findMin(){
+        init_fakeDistanceMeasureAndListOfFakeRecords();
+        DistanceMatrix matrix = new DistanceMatrix(fakeSamples, fakeDistanceMeasure);
+        String expectedId1 = "A";
+        String expectedId2 = "B";
+        double expectedValue = 1.0;
+        MatrixEntry actual = matrix.getMinimum();
+        assertTrue(actual.id1().equals(expectedId1) || actual.id2().equals(expectedId1));
+        assertTrue(actual.id1().equals(expectedId2) || actual.id2().equals(expectedId2));
+        assertTrue(Math.abs(actual.value() - expectedValue) < 0.0001);
+    }
+
     //ToDo Tests for String representation and lower triangle representation
 
 }

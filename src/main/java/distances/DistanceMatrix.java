@@ -44,6 +44,24 @@ public class DistanceMatrix{
         return new ArrayList<>(identifiers);
     }
 
+    public MatrixEntry getMinimum(){
+        MatrixEntry currentMin = new MatrixEntry("", "", Double.POSITIVE_INFINITY);
+        for(int i = 0; i < matrix.length; i++){
+            for(int j = i+1; j < matrix.length; j++){
+                if(matrix[i][j] < currentMin.value()){
+                    String id1 = getIdentifier(i);
+                    String id2 = getIdentifier(j);
+                    currentMin = new MatrixEntry(id1, id2, matrix[i][j]);
+                }
+            }
+        }
+        if(currentMin.value() == Double.POSITIVE_INFINITY){
+            throw new RuntimeException("Something went wrong and the minimum entry of this distance matrix " +
+                    "couldn't be found");
+        }
+        return currentMin;
+    }
+
     // This will return the Matrix in Phylip format
     public String toString(){
         return "";
