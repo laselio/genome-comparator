@@ -7,12 +7,13 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.when;
 import static utils.NameService.decodeTopLevelOfLabel;
 
 @ExtendWith(MockitoExtension.class)
@@ -23,14 +24,13 @@ public class PhyloTreeTests {
 
     @Test
     public void unmergedTreeHasRightStructure(){
-        List<String> fakeIds = new ArrayList<>();
+        Set<String> fakeIds = new HashSet<>();
         fakeIds.add("A");
         fakeIds.add("B");
         fakeIds.add("C");
         fakeIds.add("D");
 
-        when(fakeDistances.getIdentifiers()).thenReturn(fakeIds);
-        PhyloTree tree = new PhyloTree(fakeDistances);
+        PhyloTree tree = new PhyloTree(fakeIds);
         String actual = tree.toString();
         //because order is not guaranteed, we first check if it has brackets and the semicolon at the ends
         //then we split the remaining part by ',' and check if it contains the correct fragments
@@ -48,14 +48,13 @@ public class PhyloTreeTests {
 
     @Test
     public void TreeWithOneMerge(){
-        List<String> fakeIds = new ArrayList<>();
+        Set<String> fakeIds = new HashSet<>();
         fakeIds.add("A");
         fakeIds.add("B");
         fakeIds.add("C");
         fakeIds.add("D");
 
-        when(fakeDistances.getIdentifiers()).thenReturn(fakeIds);
-        PhyloTree tree = new PhyloTree(fakeDistances);
+        PhyloTree tree = new PhyloTree(fakeIds);
         tree.merge("A", "B", 1.0, 1.0);
         String actual = tree.toString();
         //because order is not guaranteed, we first check if it has brackets and the semicolon at the ends
@@ -103,14 +102,13 @@ public class PhyloTreeTests {
 
     @Test
     public void mergeReturnsProperName(){
-        List<String> fakeIds = new ArrayList<>();
+        Set<String> fakeIds = new HashSet<>();
         fakeIds.add("A");
         fakeIds.add("B");
         fakeIds.add("C");
         fakeIds.add("D");
 
-        when(fakeDistances.getIdentifiers()).thenReturn(fakeIds);
-        PhyloTree tree = new PhyloTree(fakeDistances);
+        PhyloTree tree = new PhyloTree(fakeIds);
         String result = tree.merge("A", "B", 1.0, 1.0);
         List<String> decomposedResult = decodeTopLevelOfLabel(result);
         List<String> expected = new ArrayList<>();

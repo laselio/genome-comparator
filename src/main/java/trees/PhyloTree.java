@@ -10,20 +10,20 @@ import static utils.NameService.generateLabel;
 public class PhyloTree {
 
     private final PhyloTreeNode root;
-    private final Set<String> sample_ids;
 
-    public PhyloTree(DistanceMatrix distances){
-        sample_ids = new HashSet<>(
-                distances.getIdentifiers().stream()
+    public PhyloTree(Set<String> sample_ids){
+        Set<String> names = new HashSet<>(
+                sample_ids.stream()
                         .map(NameService::makeSampleLabelValid)
                         .toList()
         );
-        if(sample_ids.size() != distances.getIdentifiers().size()){
+        //this should be caught way earlier in the pipeline, I just recheck it here for safety
+        if(sample_ids.size() != names.size()){
             throw new IllegalArgumentException("The labels in the given distance matrix are not unique");
         }
         this.root = new PhyloTreeNode("root");
-        for(String label : distances.getIdentifiers()){
-            PhyloTreeNode newNode = new PhyloTreeNode(label);
+        for(String name : names){
+            PhyloTreeNode newNode = new PhyloTreeNode(name);
             newNode.changeParent(root, Double.POSITIVE_INFINITY);
         }
     }
@@ -74,7 +74,7 @@ public class PhyloTree {
     //Newick String of the subtree under node
     private String toString(PhyloTreeNode node){
         StringBuilder builder = new StringBuilder();
-        if(node.getChildren().isEmpty()){
+        if(node.isLeaf()){
             builder.append(node.getLabel());
         } else {
             builder.append("(");
