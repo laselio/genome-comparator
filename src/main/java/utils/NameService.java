@@ -8,7 +8,7 @@ public class NameService {
 
     //removes illegal characters from sample ids
     public static String makeSampleLabelValid(String identifier){
-        return identifier.replaceAll("[(),]", "");
+        return identifier.replaceAll("[\\[\\](),]", "");
     }
 
     public static String generateLabel(String node1, String node2) {
