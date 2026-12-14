@@ -1,4 +1,6 @@
 import java.util.ArrayList;
+import java.util.SortedSet;
+import java.util.TreeSet;
 
 
 /**
@@ -6,7 +8,7 @@ import java.util.ArrayList;
  * @param kMers
  * @return
  */
-public ArrayList<Long> hashValues(ArrayList<Long> kMers) {
+public SortedSet<Long> hashValues(ArrayList<Long> kMers) {
     return hashValues(kMers, 1000);
 }
 /**
@@ -15,9 +17,9 @@ public ArrayList<Long> hashValues(ArrayList<Long> kMers) {
  * @param s
  * @return
  */
-public ArrayList<Long> hashValues(ArrayList<Long> kMers, int s) {
+public SortedSet<Long> hashValues(ArrayList<Long> kMers, int s) {
 
-    ArrayList<Long> AllHashValues = new ArrayList<>();
+     SortedSet<Long> AllHashValues = new TreeSet<>();
      //Todo füllen mit A 64-bit hash function (MurmurHash3, or a published mixing
     //TODO function) and the set of the s smallest distinct hash values of a genome,
 
@@ -29,7 +31,7 @@ public ArrayList<Long> hashValues(ArrayList<Long> kMers, int s) {
  * @param sktech
  * @param path
  */
-public void saveSketch (ArrayList<Long> sktech, String path){
+public void saveSketch (SortedSet<Long> sktech, String path){
     //todo save sketch at path
 }
 
@@ -38,9 +40,9 @@ public void saveSketch (ArrayList<Long> sktech, String path){
  * @param path
  * @return
  */
-public ArrayList<Long> getSketch (String path){
+public SortedSet<Long> getSketch (String path){
     //todo gets sketch from path
-    ArrayList<Long> sketch= new ArrayList<>();
+    SortedSet<Long> sketch=  new TreeSet<>();
     return sketch;
 }
 
