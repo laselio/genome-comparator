@@ -6,7 +6,7 @@
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="modules">
           <set>
-            <option value="/var/home/leo/Dokumente/Obsidian/First Semester/Sequence Bioinformatics/Group Project/genome-comparator" />
+            <option value="$PROJECT_DIR$" />
           </set>
         </option>
       </GradleProjectSettings>
