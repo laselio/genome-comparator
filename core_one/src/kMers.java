@@ -115,6 +115,6 @@ public long encodeKmer(String sequence) {
 
 
 void main() {
-    findFirstCanonicalK_mers("AATAGC", 3);
-
+    ArrayList rrr = findFirstCanonicalK_mers("AATAGC", 3);
+    System.out.println(rrr);
 }
