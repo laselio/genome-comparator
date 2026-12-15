@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="ncbi_dataset">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/similar_set/ncbi_dataset.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
