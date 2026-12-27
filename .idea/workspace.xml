@@ -4,14 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="77937cb6-ba27-4ee3-96f8-bdf5b3d33360" name="Changes" comment="kmers hopefully done and tested">
-      <change beforePath="$PROJECT_DIR$/src/main/java/distances/Hashing.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distances/Hashing.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distances/KMers.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distances/KMers.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/distances/kMersTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/distances/kMersTests.java" afterDir="false" />
-      <change beforePath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/main/java/distances/Hashing.java" beforeDir="false" afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/main/java/distances/Hashing.java" afterDir="false" />
-      <change beforePath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/main/java/distances/KMers.java" beforeDir="false" afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/main/java/distances/KMers.java" afterDir="false" />
-      <change beforePath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/test/java/distances/kMersTests.java" beforeDir="false" afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/test/java/distances/kMersTests.java" afterDir="false" />
-    </list>
+    <list default="true" id="77937cb6-ba27-4ee3-96f8-bdf5b3d33360" name="Changes" comment="kmers were not done, now with correct reversed" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -156,7 +149,8 @@
     <MESSAGE value="add workspace file" />
     <MESSAGE value="add vcs file" />
     <MESSAGE value="kmers hopefully done and tested" />
-    <option name="LAST_COMMIT_MESSAGE" value="kmers hopefully done and tested" />
+    <MESSAGE value="kmers were not done, now with correct reversed" />
+    <option name="LAST_COMMIT_MESSAGE" value="kmers were not done, now with correct reversed" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
