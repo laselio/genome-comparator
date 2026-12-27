@@ -3,26 +3,38 @@ package distances;
 import java.util.ArrayList;
 
 
-
 public class KMers {
     /**
-     *splits string in k long pieces, gets canonical k-mer for every piece. returs list of k-mers.
+     *splits string in k long pieces, gets canonical k-mer for every piece. returns list of k-mers.
      * @param Sequence
      * @param k
      * @return
      */
-    public static ArrayList<Long> findFirstCanonicalK_mers(String Sequence, Integer k) {
+
+    public static ArrayList<Long> findCanonicalK_mers(String Sequence, Integer k) {
 
 
         String reversedCompliment   = reversedCompliment(Sequence);
-
-        long seqLong = encodeKmer(Sequence);
-        long revComplLong = encodeKmer(reversedCompliment);
-
-        // return Long.compareUnsigned(seqLong, revComplLong) <= 0 ? seqLong: revComplLong;
-
         ArrayList<Long> kMers = new ArrayList<>();
-        //TODO make it for whole Sequence, not just one part.
+        long seqLong = 0;
+        long revComplLong =0;
+
+        for (Integer kmer = 0; kmer <= Sequence.length()-k; kmer++){
+            System.out.println("kmer"+kmer);
+            System.out.println("Seq"+Sequence.length());
+            System.out.println("k"+k);
+
+            if (kmer == 0){
+                seqLong = encodeKmer(Sequence.substring(kmer, kmer+k));
+                revComplLong = encodeKmer(reversedCompliment);
+            }else{
+                seqLong = changeEncodeKmer(seqLong, Sequence.charAt(kmer+k-1),k);
+                revComplLong = encodeKmer(reversedCompliment);
+            }
+            long encodededKmer = Long.compareUnsigned(seqLong, revComplLong) <= 0 ? seqLong: revComplLong;
+            kMers.add(encodededKmer);
+        }
+
         //TODO k default 21
 
         return kMers;
