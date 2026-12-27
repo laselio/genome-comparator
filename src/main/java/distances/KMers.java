@@ -4,6 +4,17 @@ import java.util.ArrayList;
 
 
 public class KMers {
+
+    /**
+     * k = 21: splits string in k long pieces, gets canonical k-mer for every piece. returns list of k-mers.
+     * @param Sequence
+     * @return
+     */
+    public static  ArrayList<Long> findCanonicalK_mers(String Sequence){
+        return findCanonicalK_mers(Sequence, 21);
+    }
+
+
     /**
      *splits string in k long pieces, gets canonical k-mer for every piece. returns list of k-mers.
      * @param Sequence
@@ -14,31 +25,39 @@ public class KMers {
     public static ArrayList<Long> findCanonicalK_mers(String Sequence, Integer k) {
 
 
-        String reversedCompliment   = reversedCompliment(Sequence);
+
         ArrayList<Long> kMers = new ArrayList<>();
         long seqLong = 0;
         long revComplLong =0;
 
         for (Integer kmer = 0; kmer <= Sequence.length()-k; kmer++){
-            System.out.println("kmer"+kmer);
-            System.out.println("Seq"+Sequence.length());
-            System.out.println("k"+k);
+            String reversedCompliment   = reversedCompliment(Sequence.substring(kmer, kmer+k));
 
             if (kmer == 0){
                 seqLong = encodeKmer(Sequence.substring(kmer, kmer+k));
                 revComplLong = encodeKmer(reversedCompliment);
             }else{
                 seqLong = changeEncodeKmer(seqLong, Sequence.charAt(kmer+k-1),k);
-                revComplLong = encodeKmer(reversedCompliment);
+                revComplLong = changeReversedEncodeKmer(revComplLong, complementBase(Sequence.charAt(kmer+k-1)),k);
             }
             long encodededKmer = Long.compareUnsigned(seqLong, revComplLong) <= 0 ? seqLong: revComplLong;
             kMers.add(encodededKmer);
         }
 
-        //TODO k default 21
 
         return kMers;
 
+    }
+
+    public static char complementBase(char base) {
+        switch (base) {
+            case 'A': return 'T';
+            case 'T': return 'A';
+            case 'C': return 'G';
+            case 'G': return 'C';
+            default:
+                throw new IllegalArgumentException("Invalid DNA base");
+        }
     }
 
 
@@ -99,6 +118,35 @@ public class KMers {
         long encodedKmer = (oldEncodedKMer << 2) & mask;
 
         encodedKmer = encodedKmer | base;
+        return encodedKmer;
+    }
+
+
+    public static long changeReversedEncodeKmer(
+            long oldEncodedKMer, char newBase, int k) {
+
+        int base;
+
+        if (newBase == 'A') {
+            base = 0;
+        } else if (newBase == 'C') {
+            base = 1;
+        } else if (newBase == 'G') {
+            base = 2;
+        } else if (newBase == 'T') {
+            base = 3;
+        } else {
+            throw new IllegalArgumentException("Invalid DNA base");
+        }
+
+        long mask = (k == 32)
+                ? -1L
+                : (1L << (2 * k)) - 1;
+
+        long encodedKmer = (oldEncodedKMer >> 2) & mask;
+
+        encodedKmer = encodedKmer | ((long) base << (2 * (k - 1)));
+
         return encodedKmer;
     }
 

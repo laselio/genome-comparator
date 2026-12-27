@@ -88,7 +88,7 @@ class KMersTests {
     }
 
     @Test
-    void testFindFirstCanonicalKMers() {
+    void testFindCanonicalKMers() {
         ArrayList<Long> expected = new ArrayList<>();
         expected.add(0L);
         expected.add(1L);
@@ -96,6 +96,20 @@ class KMersTests {
 
         ArrayList<Long> actual =
                 KMers.findCanonicalK_mers("AACG", 2);
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    void testFindCanonical21Mers() {
+        ArrayList<Long> expected = new ArrayList<>();
+        expected.add(25028704111L);
+        expected.add(421234182908L);
+        expected.add(1684936731632L);
+
+
+        ArrayList<Long> actual =
+                KMers.findCanonicalK_mers("AACGAGACATGAATGAGGTTTAA");
 
         Assertions.assertEquals(expected, actual);
     }

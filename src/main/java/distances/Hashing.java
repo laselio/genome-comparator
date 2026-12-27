@@ -13,6 +13,7 @@ public class Hashing {
      * @return
      */
     public static SortedSet<Long> hashValues(ArrayList<Long> kMers) {
+
         return hashValues(kMers, 1000);
     }
 
