@@ -49,6 +49,11 @@ public class KMers {
 
     }
 
+    /**
+     * gets compliment char from char
+     * @param base
+     * @return
+     */
     public static char complementBase(char base) {
         switch (base) {
             case 'A': return 'T';

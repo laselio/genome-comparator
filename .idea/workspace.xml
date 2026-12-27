@@ -4,7 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="77937cb6-ba27-4ee3-96f8-bdf5b3d33360" name="Changes" comment="kmers were not done, now with correct reversed" />
+    <list default="true" id="77937cb6-ba27-4ee3-96f8-bdf5b3d33360" name="Changes" comment="kmers were not done, now with correct reversed">
+      <change afterPath="$PROJECT_DIR$/src/main/java/distances/MurmurHash3.java" afterDir="false" />
+      <change afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/main/java/distances/MurmurHash3.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distances/Hashing.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distances/Hashing.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distances/KMers.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distances/KMers.java" afterDir="false" />
+      <change beforePath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/.idea/workspace.xml" beforeDir="false" afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/main/java/distances/Hashing.java" beforeDir="false" afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/main/java/distances/Hashing.java" afterDir="false" />
+      <change beforePath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/main/java/distances/KMers.java" beforeDir="false" afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/main/java/distances/KMers.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -61,6 +70,7 @@
     "Application.Main.executor": "Run",
     "Application.coreAlgoOne.executor": "Run",
     "Application.kMers.executor": "Run",
+    "CidrDebugProfileConversion": "true",
     "Downloaded.Files.Path.Enabled": "false",
     "Gradle.KMersTests.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
