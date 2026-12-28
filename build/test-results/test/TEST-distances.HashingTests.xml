@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="distances.HashingTests" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-28T13:52:00.492Z" hostname="louisa-ThinkPad-X1-Yoga-1st" time="0.207">
+  <properties/>
+  <testcase name="testHashValuesInvalidS()" classname="distances.HashingTests" time="0.05"/>
+  <testcase name="testHashValuesEmpty()" classname="distances.HashingTests" time="0.005"/>
+  <testcase name="testGetByteArray()" classname="distances.HashingTests" time="0.008"/>
+  <testcase name="testGetSketchInvalidPath()" classname="distances.HashingTests" time="0.006"/>
+  <testcase name="testGetSketchUnsignedOrder()" classname="distances.HashingTests" time="0.012"/>
+  <testcase name="testHashValues()" classname="distances.HashingTests" time="0.008"/>
+  <testcase name="testGetByteArrayEmpty()" classname="distances.HashingTests" time="0.004"/>
+  <testcase name="testSaveAndGetEmptySketch()" classname="distances.HashingTests" time="0.008"/>
+  <testcase name="testHashValuesDefault()" classname="distances.HashingTests" time="0.005"/>
+  <testcase name="testSaveAndGetSketch()" classname="distances.HashingTests" time="0.008"/>
+  <testcase name="testHashValuesDistinct()" classname="distances.HashingTests" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
