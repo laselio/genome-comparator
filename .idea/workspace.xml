@@ -4,27 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="77937cb6-ba27-4ee3-96f8-bdf5b3d33360" name="Changes" comment="save sketches + test">
+    <list default="true" id="77937cb6-ba27-4ee3-96f8-bdf5b3d33360" name="Changes" comment="hashing and testing done">
+      <change afterPath="$PROJECT_DIR$/build/reports/tests/test/distances.HashingTests/index.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build/test-results/test/TEST-distances.HashingTests.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build/tmp/compileJava/compileTransaction/stash-dir/Hashing.class.uniqueId0" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build/tmp/compileTestJava/compileTransaction/stash-dir/HashingTests.class.uniqueId0" afterDir="false" />
+      <change afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/build/reports/tests/test/distances.HashingTests/index.html" afterDir="false" />
+      <change afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/build/test-results/test/TEST-distances.HashingTests.xml" afterDir="false" />
+      <change afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/build/tmp/compileJava/compileTransaction/stash-dir/Hashing.class.uniqueId0" afterDir="false" />
+      <change afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/build/tmp/compileTestJava/compileTransaction/stash-dir/HashingTests.class.uniqueId0" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/distances.KMersTests/index.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/tests/test/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/test-results/test/TEST-distances.KMersTests.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/test-results/test/binary/results-generic.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/test-results/test/binary/results-generic.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/compileTransaction/stash-dir/KMers.class.uniqueId0" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/tmp/compileTestJava/compileTransaction/stash-dir/KMersTests.class.uniqueId0" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/tmp/compileTestJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/tmp/compileTestJava/previous-compilation-data.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/distances/Hashing.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distances/Hashing.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/distances/HashingTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/distances/HashingTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/distances/JaccardAndMash.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/distances/JaccardAndMash.java" afterDir="false" />
       <change beforePath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/.idea/workspace.xml" beforeDir="false" afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/build/reports/tests/test/distances.KMersTests/index.html" beforeDir="false" />
-      <change beforePath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/build/reports/tests/test/index.html" beforeDir="false" afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/build/reports/tests/test/index.html" afterDir="false" />
-      <change beforePath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/build/test-results/test/binary/results-generic.bin" beforeDir="false" afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/build/test-results/test/binary/results-generic.bin" afterDir="false" />
-      <change beforePath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/build/tmp/compileJava/compileTransaction/stash-dir/KMers.class.uniqueId0" beforeDir="false" />
-      <change beforePath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
-      <change beforePath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/build/tmp/compileTestJava/previous-compilation-data.bin" beforeDir="false" afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/build/tmp/compileTestJava/previous-compilation-data.bin" afterDir="false" />
-      <change beforePath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/main/java/distances/Hashing.java" beforeDir="false" afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/main/java/distances/Hashing.java" afterDir="false" />
-      <change beforePath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/test/java/distances/HashingTests.java" beforeDir="false" afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/test/java/distances/HashingTests.java" afterDir="false" />
+      <change beforePath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/main/java/distances/JaccardAndMash.java" beforeDir="false" afterPath="/media/louisa/01D6902D4DBA9590/Users/Louisa/Documents/Studium/group project/genome_comperator/src/main/java/distances/JaccardAndMash.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -97,7 +89,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "louisa",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/louisa/Dokumente/Documents/Studium/group project/genome_comperator",
+    "last_opened_file_path": "/home/louisa/Dokumente/Documents/Studium/Seq_Bioinfo/Aufgabe07/Mash_Janssen_Thon.java",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -176,7 +168,8 @@
     <MESSAGE value="kmers were not done, now with correct reversed" />
     <MESSAGE value="added MurmurHash3 as java and used it" />
     <MESSAGE value="save sketches + test" />
-    <option name="LAST_COMMIT_MESSAGE" value="save sketches + test" />
+    <MESSAGE value="hashing and testing done" />
+    <option name="LAST_COMMIT_MESSAGE" value="hashing and testing done" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
