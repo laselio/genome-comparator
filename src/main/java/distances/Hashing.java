@@ -1,11 +1,17 @@
 package distances;
 
+import java.io.DataOutputStream;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.SortedSet;
 import java.util.TreeSet;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-import distances.MurmurHash3;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
 
 
 public class Hashing {
@@ -73,11 +79,23 @@ public class Hashing {
     /**
      * saves sketch at path
      *
-     * @param sktech
+     * @param sketch
      * @param path
      */
-    public static void saveSketch(SortedSet<Long> sktech, String path) {
-        //todo save sketch at path
+    public static void saveSketch(SortedSet<Long> sketch, String path) {
+
+        try (DataOutputStream out = new DataOutputStream(
+                new FileOutputStream(path))) {
+
+            out.writeInt(sketch.size());
+
+            for (Long hash : sketch) {
+                out.writeLong(hash);
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -87,8 +105,22 @@ public class Hashing {
      * @return
      */
     public static SortedSet<Long> getSketch(String path) {
-        //todo gets sketch from path
-        SortedSet<Long> sketch = new TreeSet<>();
+
+        SortedSet<Long> sketch = new TreeSet<>(Long::compareUnsigned);
+
+        try (DataInputStream in = new DataInputStream(
+                new FileInputStream(path))) {
+
+            int size = in.readInt();
+
+            for (int i = 0; i < size; i++) {
+                sketch.add(in.readLong());
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
         return sketch;
     }
 }
