@@ -82,7 +82,8 @@ public class Hashing {
      * @param sketch
      * @param path
      */
-    public static void saveSketch(SortedSet<Long> sketch, String path) {
+    public static void saveSketch(SortedSet<Long> sketch, String path)
+            throws IOException {
 
         try (DataOutputStream out = new DataOutputStream(
                 new FileOutputStream(path))) {
@@ -92,11 +93,9 @@ public class Hashing {
             for (Long hash : sketch) {
                 out.writeLong(hash);
             }
-
-        } catch (IOException e) {
-            e.printStackTrace();
         }
     }
+
 
     /**
      * gets sketch from path
@@ -104,7 +103,9 @@ public class Hashing {
      * @param path
      * @return
      */
-    public static SortedSet<Long> getSketch(String path) {
+
+    public static SortedSet<Long> getSketch(String path)
+            throws IOException {
 
         SortedSet<Long> sketch = new TreeSet<>(Long::compareUnsigned);
 
@@ -116,9 +117,6 @@ public class Hashing {
             for (int i = 0; i < size; i++) {
                 sketch.add(in.readLong());
             }
-
-        } catch (IOException e) {
-            e.printStackTrace();
         }
 
         return sketch;

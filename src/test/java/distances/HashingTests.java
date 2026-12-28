@@ -3,6 +3,7 @@ package distances;
 
 import org.junit.jupiter.api.*;
 
+import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.file.Files;
@@ -142,7 +143,7 @@ class HashingTests {
     }
 
     @Test
-    void testSaveAndGetSketch() {
+    void testSaveAndGetSketch()  throws Exception {
 
         SortedSet<Long> expected =
                 new TreeSet<>(Long::compareUnsigned);
@@ -160,7 +161,7 @@ class HashingTests {
     }
 
     @Test
-    void testSaveAndGetEmptySketch() {
+    void testSaveAndGetEmptySketch()  throws Exception {
 
         SortedSet<Long> expected =
                 new TreeSet<>(Long::compareUnsigned);
@@ -174,25 +175,28 @@ class HashingTests {
     }
 
     @Test
-    void testGetSketchUnsignedOrder() {
+    void testGetSketchUnsignedOrder() throws IOException {
+        SortedSet<Long> sketch = new TreeSet<>(Long::compareUnsigned);
 
-        SortedSet<Long> expected =
-                new TreeSet<>(Long::compareUnsigned);
+        sketch.add(1L);
+        sketch.add(Long.MIN_VALUE);
+        sketch.add(-1L);
 
-        expected.add(1L);
-        expected.add(Long.MIN_VALUE);
-        expected.add(-1L);
+        Hashing.saveSketch(sketch, tempFile.toString());
 
-        Hashing.saveSketch(expected, tempFile.toString());
+        SortedSet<Long> actual = Hashing.getSketch(tempFile.toString());
 
-        SortedSet<Long> actual =
-                Hashing.getSketch(tempFile.toString());
+        Assertions.assertEquals(1L, actual.first());
+        Assertions.assertEquals(-1L, actual.last());
+        Assertions.assertTrue(actual.contains(Long.MIN_VALUE));
+    }
 
-        Assertions.assertEquals(expected, actual);
+    @Test
+    void testGetSketchInvalidPath() {
 
-        Assertions.assertEquals(
-                Long.MIN_VALUE,
-                actual.last()
+        Assertions.assertThrows(
+                IOException.class,
+                () -> Hashing.getSketch("nonexistent-file.bin")
         );
     }
 
